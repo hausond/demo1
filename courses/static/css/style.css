@@ -1,0 +1,190 @@
+@font-face {
+    font-family: 'Rubik';
+    src: url('../fonts/Rubik-Light.ttf') format('truetype');
+    font-weight: 300;
+}
+@font-face {
+    font-family: 'Rubik';
+    src: url('../fonts/Rubik-Regular.ttf') format('truetype');
+    font-weight: 400;
+}
+@font-face {
+    font-family: 'Rubik';
+    src: url('../fonts/Rubik-Medium.ttf') format('truetype');
+    font-weight: 500;
+}
+@font-face {
+    font-family: 'Rubik';
+    src: url('../fonts/Rubik-Bold.ttf') format('truetype');
+    font-weight: 700;
+}
+
+:root {
+    --sea: #007BFF;
+    --sea-dark: #0062cc;
+    --turquoise: #4CCFE0;
+    --green: #28A745;
+    --gray: #6C757D;
+    --bg: #eef3f8;
+}
+
+* {
+    -webkit-tap-highlight-color: transparent;
+}
+
+body {
+    font-family: 'Rubik', system-ui, sans-serif;
+    font-size: 16px;
+    background: linear-gradient(135deg, #cfe3f3, #e9eef4);
+    min-height: 100vh;
+    margin: 0;
+    display: flex;
+    justify-content: center;
+}
+
+h1 { font-size: 36px; font-weight: 700; }
+h2 { font-size: 24px; font-weight: 500; }
+h3 { font-size: 18px; font-weight: 500; }
+.text-helper { font-size: 12px; font-weight: 300; }
+
+.phone {
+    width: 390px;
+    min-height: 844px;
+    background: var(--bg);
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 10px 40px rgba(13, 70, 130, 0.25);
+    overflow: hidden;
+}
+
+@media (max-width: 420px) {
+    .phone {
+        width: 100%;
+        min-height: 100vh;
+        box-shadow: none;
+    }
+}
+
+.app-navbar {
+    background: linear-gradient(120deg, var(--sea), var(--turquoise));
+    padding: 0.6rem 0;
+}
+
+.app-navbar .navbar-brand img {
+    height: 26px;
+    vertical-align: -6px;
+    margin-right: 4px;
+}
+
+.app-content {
+    flex: 1;
+    overflow-y: auto;
+    padding-bottom: 80px !important;
+}
+
+.bottom-nav {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 64px;
+    background: #fff;
+    border-top: 1px solid #e3e8ef;
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+}
+
+.bottom-nav-item {
+    text-decoration: none;
+    color: var(--gray);
+    font-size: 12px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    flex: 1;
+}
+
+.bottom-nav-item i { font-size: 1.25rem; }
+.bottom-nav-item.active { color: var(--sea); }
+
+.auth-card {
+    margin-top: 1.25rem;
+    border-radius: 18px;
+}
+
+.brand-logo {
+    width: 92px;
+    height: 92px;
+    border-radius: 24px;
+    background: linear-gradient(135deg, var(--sea), var(--turquoise));
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.brand-logo img { width: 64px; height: 64px; object-fit: contain; }
+
+.login-hero {
+    height: 150px;
+    border-radius: 18px;
+    background-image: linear-gradient(rgba(0, 123, 255, 0.25), rgba(0, 123, 255, 0.55)), url('../img/photos/hero.jpg');
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    align-items: flex-end;
+    color: #fff;
+    padding: 14px;
+    margin-bottom: 1rem;
+}
+
+.card { border-radius: 16px; }
+
+.btn-primary {
+    background: var(--sea);
+    border-color: var(--sea);
+}
+.btn-primary:hover {
+    background: var(--sea-dark);
+    border-color: var(--sea-dark);
+}
+
+.btn-outline-primary { color: var(--sea); border-color: var(--sea); }
+.btn-outline-primary:hover { background: var(--sea); border-color: var(--sea); }
+
+.text-bg-success { background-color: var(--green) !important; }
+.text-bg-secondary { background-color: var(--gray) !important; }
+
+.carousel { border-radius: 16px; }
+.carousel img {
+    height: 220px;
+    object-fit: cover;
+}
+
+.review-box {
+    background: #f0f8ff;
+    border-left: 3px solid var(--turquoise);
+    border-radius: 10px;
+    padding: 10px 12px;
+}
+
+.toast-stack {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+}
+
+.form-control,
+.form-select { border-radius: 10px; }
+
+.app-footer {
+    text-align: center;
+    padding: 14px 0 4px;
+    color: var(--gray);
+}
+
+.app-footer img { height: 30px; opacity: 0.9; }
+.app-footer .text-helper { margin-top: 6px; }

@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Оформление заявки — Водить.РФ{% endblock %}
+
+{% block content %}
+<div class="login-hero" style="height:110px; background-image: linear-gradient(rgba(0,123,255,0.3), rgba(76,207,224,0.5)), url('{% static 'img/photos/river.jpg' %}');">
+    <h3 class="text-white mb-0">Оформление заявки</h3>
+</div>
+<div class="card border-0 shadow-sm">
+    <div class="card-body">
+        <form method="post" novalidate>
+            {% csrf_token %}
+            <div class="mb-3">
+                <label class="form-label small fw-semibold">Вид транспорта</label>
+                {{ form.transport }}
+            </div>
+            <div class="mb-3">
+                <label class="form-label small fw-semibold">Дата начала обучения</label>
+                {{ form.start_date }}
+                {% for error in form.start_date.errors %}
+                <div class="form-hint text-danger small mt-1"><i class="bi bi-exclamation-circle"></i> {{ error }}</div>
+                {% endfor %}
+            </div>
+            <div class="mb-3">
+                <label class="form-label small fw-semibold">Способ оплаты</label>
+                {{ form.payment }}
+            </div>
+            <button type="submit" class="btn btn-primary w-100">Отправить заявку</button>
+        </form>
+    </div>
+</div>
+{% endblock %}

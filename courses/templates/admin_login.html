@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Вход администратора — Водить.РФ{% endblock %}
+
+{% block content %}
+<div class="auth-card card border-0 shadow-sm">
+    <div class="card-body">
+        <div class="text-center mb-4">
+            <div class="brand-logo" style="background:#212529"><img src="{% static 'img/logo.png' %}" alt="Логотип"></div>
+            <h3 class="mt-3 mb-0">Панель администратора</h3>
+        </div>
+        <form method="post" novalidate>
+            {% csrf_token %}
+            {% for field in form %}
+            <div class="mb-3">
+                <label class="form-label small fw-semibold">{{ field.label }}</label>
+                {{ field }}
+            </div>
+            {% endfor %}
+            <button type="submit" class="btn btn-dark w-100">Войти</button>
+        </form>
+        <div class="text-center mt-3">
+            <a href="{% url 'cabinet' %}" class="link-secondary small">Вернуться в кабинет</a>
+        </div>
+    </div>
+</div>
+{% endblock %}

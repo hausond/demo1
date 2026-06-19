@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Регистрация — Водить.РФ{% endblock %}
+
+{% block content %}
+<div class="auth-card card border-0 shadow-sm">
+    <div class="card-body">
+        <h1 class="h4 text-center mb-1">Регистрация</h1>
+        <p class="text-center text-muted small mb-4">Создайте аккаунт для записи на курсы</p>
+        <form method="post" novalidate>
+            {% csrf_token %}
+            {% for field in form %}
+            <div class="mb-3">
+                <label class="form-label small fw-semibold">{{ field.label }}</label>
+                {{ field }}
+                {% for error in field.errors %}
+                <div class="form-hint text-danger small mt-1"><i class="bi bi-exclamation-circle"></i> {{ error }}</div>
+                {% endfor %}
+            </div>
+            {% endfor %}
+            <button type="submit" class="btn btn-primary w-100">Зарегистрироваться</button>
+        </form>
+        <div class="text-center mt-3">
+            <a href="{% url 'login' %}" class="link-secondary text-helper">Уже зарегистрированы? Вход</a>
+        </div>
+    </div>
+</div>
+<div class="app-footer">
+    <img src="{% static 'img/social.png' %}" alt="Мы в соцсетях">
+    <div class="text-helper">Водить.РФ · Речной транспорт</div>
+</div>
+{% endblock %}

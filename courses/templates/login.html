@@ -1,0 +1,37 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Вход — Водить.РФ{% endblock %}
+
+{% block content %}
+<div class="login-hero">
+    <div>
+        <h2 class="mb-0 text-white">Водить.РФ</h2>
+        <div class="text-helper">Курсы вождения речного транспорта</div>
+    </div>
+</div>
+<div class="auth-card card border-0 shadow-sm">
+    <div class="card-body">
+        <div class="text-center mb-4">
+            <div class="brand-logo"><img src="{% static 'img/logo.png' %}" alt="Логотип"></div>
+        </div>
+        <form method="post" novalidate>
+            {% csrf_token %}
+            {% for field in form %}
+            <div class="mb-3">
+                <label class="form-label fw-medium" style="font-weight:500">{{ field.label }}</label>
+                {{ field }}
+            </div>
+            {% endfor %}
+            <button type="submit" class="btn btn-primary w-100">Войти</button>
+        </form>
+        <div class="text-center mt-3">
+            <a href="{% url 'register' %}" class="link-secondary text-helper">Еще не зарегистрированы? Регистрация</a>
+        </div>
+    </div>
+</div>
+<div class="app-footer">
+    <img src="{% static 'img/social.png' %}" alt="Мы в соцсетях">
+    <div class="text-helper">Водить.РФ · Речной транспорт</div>
+</div>
+{% endblock %}

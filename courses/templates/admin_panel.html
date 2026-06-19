@@ -1,0 +1,93 @@
+{% extends 'base.html' %}
+
+{% block title %}Заявки — Панель администратора{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h1 class="h5 mb-0">Все заявки</h1>
+    <a href="{% url 'admin_logout' %}" class="btn btn-sm btn-outline-dark"><i class="bi bi-box-arrow-right"></i></a>
+</div>
+
+<form method="get" class="card border-0 shadow-sm mb-3">
+    <div class="card-body py-3">
+        <div class="row g-2">
+            <div class="col-6">
+                <select name="status" class="form-select form-select-sm">
+                    <option value="">Все статусы</option>
+                    {% for value, label in status_choices %}
+                    <option value="{{ value }}" {% if value == status %}selected{% endif %}>{{ label }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="col-6">
+                <select name="transport" class="form-select form-select-sm">
+                    <option value="">Весь транспорт</option>
+                    {% for value, label in transport_choices %}
+                    <option value="{{ value }}" {% if value == transport %}selected{% endif %}>{{ label }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="col-8">
+                <select name="sort" class="form-select form-select-sm">
+                    <option value="new" {% if sort == 'new' %}selected{% endif %}>Сначала новые</option>
+                    <option value="old" {% if sort == 'old' %}selected{% endif %}>Сначала старые</option>
+                </select>
+            </div>
+            <div class="col-4">
+                <button type="submit" class="btn btn-sm btn-primary w-100">Применить</button>
+            </div>
+        </div>
+    </div>
+</form>
+
+{% for application in page %}
+<div class="card border-0 shadow-sm mb-2">
+    <div class="card-body py-3">
+        <div class="d-flex justify-content-between align-items-start mb-2">
+            <div>
+                <div class="fw-semibold small">№{{ application.pk }} · {{ application.get_transport_display }}</div>
+                <div class="text-muted small">{{ application.user.full_name }} ({{ application.user.username }})</div>
+                <div class="text-muted small">Старт: {{ application.start_date|date:'d.m.Y' }} · {{ application.get_payment_display }}</div>
+            </div>
+            {% if application.status == 'new' %}
+            <span class="badge text-bg-secondary">Новая</span>
+            {% elif application.status == 'progress' %}
+            <span class="badge text-bg-warning">Идет обучение</span>
+            {% else %}
+            <span class="badge text-bg-success">Завершено</span>
+            {% endif %}
+        </div>
+        <form method="post" action="{% url 'change_status' application.pk %}" class="d-flex gap-2">
+            {% csrf_token %}
+            <input type="hidden" name="query" value="{{ query }}">
+            <select name="status" class="form-select form-select-sm">
+                {% for value, label in status_choices %}
+                <option value="{{ value }}" {% if value == application.status %}selected{% endif %}>{{ label }}</option>
+                {% endfor %}
+            </select>
+            <button type="submit" class="btn btn-sm btn-outline-primary">Сохранить</button>
+        </form>
+    </div>
+</div>
+{% empty %}
+<div class="text-center text-muted py-5">Заявки не найдены</div>
+{% endfor %}
+
+{% if page.paginator.num_pages > 1 %}
+<nav class="mt-3">
+    <ul class="pagination pagination-sm justify-content-center mb-0">
+        {% if page.has_previous %}
+        <li class="page-item"><a class="page-link" href="?page={{ page.previous_page_number }}{% if query %}&{{ query }}{% endif %}">«</a></li>
+        {% endif %}
+        {% for num in page.paginator.page_range %}
+        <li class="page-item {% if num == page.number %}active{% endif %}">
+            <a class="page-link" href="?page={{ num }}{% if query %}&{{ query }}{% endif %}">{{ num }}</a>
+        </li>
+        {% endfor %}
+        {% if page.has_next %}
+        <li class="page-item"><a class="page-link" href="?page={{ page.next_page_number }}{% if query %}&{{ query }}{% endif %}">»</a></li>
+        {% endif %}
+    </ul>
+</nav>
+{% endif %}
+{% endblock %}
